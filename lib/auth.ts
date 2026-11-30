@@ -20,14 +20,16 @@ export type Staff = {
 export async function requireStaff(roles: Role[]) {
   if (!configured()) redirect("/login");
   const client = await staffClient();
-  const {
-    data: { user },
-  } = await client.auth.getUser();
-  if (!user) redirect("/login");
+  // Verify the signed session token locally against the project's published signing keys (cached),
+  // instead of a Supabase Auth round trip on every request. Deactivated staff are still rejected by
+  // the is_active check below, and row-level security continues to use the same verified token.
+  const { data: claims } = await client.auth.getClaims();
+  const userId = claims?.claims.sub;
+  if (!userId) redirect("/login");
   const { data } = await client
     .from("staff_profiles")
     .select("*")
-    .eq("id", user.id)
+    .eq("id", userId)
     .eq("is_active", true)
     .single();
   const staff = data as Staff | null;
