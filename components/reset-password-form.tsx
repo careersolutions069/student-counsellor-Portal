@@ -6,6 +6,7 @@ import { LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PasswordField } from "@/components/password-field";
 import { resetPassword, type ResetState } from "@/app/forgot-password/actions";
+import { resetDoneMessage } from "@/lib/recovery";
 export function ResetPasswordForm() {
   // The one-time token arrives after "#" so it never reaches the server until the form is submitted.
   const router = useRouter();
@@ -22,9 +23,9 @@ export function ResetPasswordForm() {
   if (token === undefined) return <p className="text-muted">Checking your link…</p>;
   if (state.done)
     return (
-      <div role="status" className="space-y-3 rounded-xl bg-success-bg p-4 text-[15px] text-success">
+      <div role="status" className={`space-y-3 rounded-xl p-4 text-[15px] ${state.signedOut === "everywhere" ? "bg-success-bg text-success" : "border border-[#F2D08C] bg-marigold-50 text-marigold-text"}`}>
         <p className="font-semibold">Your password is updated</p>
-        <p>You’ve been signed out everywhere. Sign in with your work email and the new password to open your workspace.</p>
+        <p>{resetDoneMessage(state.signedOut ?? "not_confirmed")}</p>
         <Button asChild className="w-full"><Link href="/login?tab=staff">Go to Staff Login</Link></Button>
       </div>
     );

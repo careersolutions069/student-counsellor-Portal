@@ -1,4 +1,4 @@
-// Local only: Next dev server on :3000, local Supabase with the Mailpit test inbox on :59324.
+// Local only: Next dev server on :3000 (or SITE), local Supabase with the Mailpit test inbox on :59324.
 // Walks the real email-link journey for staff password recovery with synthetic accounts.
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
@@ -9,7 +9,7 @@ import {createClient} from '@supabase/supabase-js';
 const {encodeReply}=createRequire(import.meta.url)('next/dist/compiled/react-server-dom-webpack/client.node');
 process.loadEnvFile('.env.local');
 const url=process.env.NEXT_PUBLIC_SUPABASE_URL;assert.ok(['localhost','127.0.0.1'].includes(new URL(url).hostname),'Local only');
-const site='http://localhost:3000',inbox='http://127.0.0.1:59324';
+const site=process.env.SITE||'http://localhost:3000',inbox='http://127.0.0.1:59324';
 const sql=q=>execFileSync('docker',['exec','-i','supabase_db_careerSolutions','psql','-U','postgres','-v','ON_ERROR_STOP=1','-qAt','-c',q],{encoding:'utf8'}).trim();
 const tag=randomUUID().slice(0,8);
 const users={
@@ -64,7 +64,9 @@ try{
   assert.match((await reset(token,'short')).text,/at least 8 characters/);
   assert.match((await reset(token,'LongEnough1','Different1')).text,/don’t match/);
   const newPassword=`New!${randomUUID().slice(0,12)}`;
-  assert.match((await reset(token,newPassword)).text,/"done":true/,`${key}: reset succeeds`);
+  const done=(await reset(token,newPassword)).text;
+  assert.match(done,/"done":true/,`${key}: reset succeeds`);
+  assert.match(done,/"signedOut":"everywhere"/,`${key}: page reports the confirmed sign-out of every device`);
   assert.ok((await signIn(u.email,newPassword)).data.session,`${key}: new password works`);
   assert.ok((await signIn(u.email,oldPassword)).error,`${key}: old password rejected`);
   const refreshed=await createClient(url,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:false}}).auth.refreshSession({refresh_token:old.data.session.refresh_token});

@@ -6,7 +6,11 @@
 2. The page always answers: “If this email belongs to an active staff account, we’ve sent a link…”. It is the same for known, unknown and inactive addresses, and the email is sent after the response, so timing does not reveal the answer either.
 3. `public.allow_recovery_request` (service role only) decides whether to send. It requires an active staff profile that can sign in today (the Owner, or staff whose branch is active), and allows at most 3 requests per address and 10 per network in 15 minutes. Only SHA-256 hashes of the address and network are stored, and they are deleted after a day.
 4. Supabase Auth sends the branded **Reset password** email. The link is `{{ .SiteURL }}/reset-password#token_hash=…&type=recovery`. The token sits after `#`, so browsers never send it to the server: it cannot appear in Vercel or Next.js request logs, and email link scanners cannot use it up.
-5. `/reset-password` reads the token, removes it from the address bar, and asks for the new password twice (at least 8 characters). The server verifies the one-time token, checks the staff profile is still active, changes only the password, and signs the person out of every device.
+5. `/reset-password` reads the token, removes it from the address bar, and asks for the new password twice (at least 8 characters). The server verifies the one-time token, checks the staff profile is still active, and changes only the password. Supabase Auth ends the other devices' sessions as part of the password change, so they cannot renew their sign-in. The app then asks Supabase to sign out every device and checks the result:
+   - Confirmed: “You’re signed out on all devices.”
+   - Not confirmed: it signs out this browser and says so, without claiming the other devices were signed out.
+   - Neither confirmed: it says this browser may still be signed in and to close the window.
+   In every case the page also says that a device already open will ask for the new password within an hour: its current sign-in token stays valid until it expires (JWT expiry, 1 hour).
 6. Expired (over 1 hour), reused or incomplete links show “This link can’t be used” with **Request a new link**.
 
 Recovery never creates a staff profile, reactivates an account, or changes a role or branch. After resetting, the person signs in normally and is routed by role.
@@ -32,6 +36,7 @@ None of these have been changed. Each needs checking in the Supabase dashboard f
 | Email rate limit | Authentication → Rate Limits | At least 30 emails an hour once custom SMTP is on. The app also limits each address to 3 requests in 15 minutes. |
 | Minimum password length | Authentication → Providers → Email | 8, matching the app. |
 | Email OTP expiry | Authentication → Providers → Email | 3600 seconds (1 hour), as described in the email. |
+| JWT expiry | Authentication → Sessions (or Project Settings → JWT) | 3600 seconds or less. The reset page tells people an already-open device asks for the new password “within an hour”. |
 | `TRUSTED_IP_HEADER` | Vercel environment variables | The header Vercel overwrites with the client IP (for example `x-real-ip`), so the per-network limit applies per network. Without it, all requests share one network bucket (3 per address still applies). |
 | Migration | `supabase db push` | `20261202090000_staff_password_recovery.sql` |
 

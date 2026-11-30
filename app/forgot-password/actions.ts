@@ -6,6 +6,7 @@ import { adminClient, configured, staffClient } from "@/lib/supabase/server";
 import { hash } from "@/lib/session";
 import { requestIp } from "@/lib/request-ip";
 import type { ActionState } from "@/app/actions";
+import { endSessionsAfterReset, type SignOutOutcome } from "@/lib/recovery";
 
 /** Shown for every valid request, so the page never reveals whether an account exists or is active. */
 const RESET_SENT =
@@ -39,7 +40,7 @@ export async function requestPasswordReset(_: ActionState, form: FormData): Prom
   return { success: RESET_SENT };
 }
 
-export type ResetState = { error?: string; expired?: boolean; done?: boolean };
+export type ResetState = { error?: string; expired?: boolean; done?: boolean; signedOut?: SignOutOutcome };
 const resetSchema = z
   .object({
     token_hash: z.string().regex(/^[A-Za-z0-9_-]{20,200}$/, "This reset link is incomplete. Open the link from your email again."),
@@ -76,6 +77,6 @@ export async function resetPassword(_: ResetState, form: FormData): Promise<Rese
     };
   }
   // End every session, including any on another device, so the new password is needed everywhere.
-  await client.auth.signOut({ scope: "global" });
-  return { done: true };
+  // The page reports only the sign-out Supabase confirmed.
+  return { done: true, signedOut: await endSessionsAfterReset(client.auth) };
 }
