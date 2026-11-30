@@ -27,6 +27,7 @@ export type DashboardFilters = {
   from?: string;
   to?: string;
   appt?: string;
+  student?: string;
 };
 const stages = [
   "New Enquiry",
@@ -74,6 +75,9 @@ export async function StaffDashboard({
     .replace(/[%,()"\\]/g, " ")
     .trim();
   const stage = stages.includes(filters.stage || "") ? filters.stage! : "";
+  // One student opened by internal ID (from Analytics). managed_students() only returns students this person manages,
+  // and a Centre Head is also limited to their own branch below, so another branch's ID shows nothing.
+  const studentId = tab === "students" && z.uuid().safeParse(filters.student).success ? filters.student! : undefined;
   let branchesQuery = client
     .from("branches")
     .select("*")
@@ -96,6 +100,7 @@ export async function StaffDashboard({
       `full_name.ilike.%${queryText}%,student_phone.ilike.%${queryText}%,parent_phone.ilike.%${queryText}%,registration_number.ilike.%${queryText}%`,
     );
   if (stage && tab === "students") studentsQuery = studentsQuery.eq("pipeline_stage", stage);
+  if (studentId) studentsQuery = studentsQuery.eq("id", studentId);
   let meetingsQuery = client
     .from("appointments")
     .select("*", { count: "exact" })
@@ -303,7 +308,15 @@ export async function StaffDashboard({
             <Button type="submit">Search</Button>
           </form>
           {!caller && <BulkLeadImport branches={branches} members={members} owner={owner} defaultBranch={selectedBranch || undefined} />}
+          {studentId && (
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-teal-soft px-4 py-3 text-sm">
+              {students.length ? "Showing one student opened from Analytics." : "This student record isn’t available to you. It may belong to another branch or no longer exist."}
+              <Link href={href("students")} className="font-semibold text-primary">Show all students</Link>
+            </p>
+          )}
           <StudentRecords
+            openId={studentId}
+            hideEmpty={Boolean(studentId)}
             students={students}
             branches={branches}
             staff={members}

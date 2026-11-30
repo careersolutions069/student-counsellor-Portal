@@ -22,7 +22,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ k
   const { data, error } = await client.rpc("analytics_queue", { kind: kind.data, selected_branch: owner && requested.success ? requested.data : null });
   if (error) throw new Error("Unable to load this list.");
   const rows = (data || []) as Row[];
-  const record = (r: Row) => `${owner ? "/owner" : "/branch"}?tab=students&page=1&q=${encodeURIComponent(r.student_phone)}${owner ? `&branch=${r.branch_id}` : ""}`;
+  // Open by internal ID: phone numbers must never appear in a URL (history, logs, referrers).
+  const record = (r: Row) => `${owner ? "/owner" : "/branch"}?tab=students&page=1&student=${r.id}${owner ? `&branch=${r.branch_id}` : ""}`;
   return (
     <Shell name={staff.full_name} role={owner ? "Owner" : "Centre Head"} branch={owner ? undefined : rows[0]?.branch} nav={managementNav(owner ? "owner" : "centre_head", "analytics")}>
       <Link href="/analytics" className="font-semibold text-primary">← Back to Analytics</Link>

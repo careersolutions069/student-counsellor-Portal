@@ -10,6 +10,7 @@ export default async function Page({
     stage?: string;
     tab?: string;
     appt?: string;
+    student?: string;
     period?: string;
     from?: string;
     to?: string;

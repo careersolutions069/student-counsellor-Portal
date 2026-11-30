@@ -175,6 +175,8 @@ export function StudentRecords({
   shortlists = [],
   defaultBranch,
   documents = [],
+  openId,
+  hideEmpty = false,
 }: {
   students: Student[];
   branches: Branch[];
@@ -185,6 +187,10 @@ export function StudentRecords({
   shortlists?: Activity[];
   defaultBranch?: string;
   documents?: StudentDocument[];
+  /** Record to open on arrival (a student opened by ID). */
+  openId?: string;
+  /** The page already explains an empty result. */
+  hideEmpty?: boolean;
 }) {
   const caller = role === "tele_counsellor";
   return (
@@ -241,7 +247,7 @@ export function StudentRecords({
           </ActionForm>
         </details>
       )}
-      {students.length === 0 && (
+      {students.length === 0 && !hideEmpty && (
         <p className="py-8 text-center text-muted">
           No students to show yet.
         </p>
@@ -250,6 +256,7 @@ export function StudentRecords({
         {students.map((s) => (
           <details
             key={s.id}
+            open={s.id === openId || undefined}
             className="group rounded-xl border border-line"
           >
             <summary className="flex flex-wrap items-center justify-between gap-4 p-5">
