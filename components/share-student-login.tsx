@@ -17,9 +17,9 @@ export function ShareStudentLogin({name,registration,phone,origin}:{name:string;
   setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
  return <div className="space-y-2">
-  <div role="group" aria-label="Share student login" className="flex flex-wrap items-center gap-2">
-   <span className="mr-1 text-sm font-semibold text-muted">Share student login</span>
-   <Button asChild variant="outline"><a href={`https://wa.me/91${phone}?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer">WhatsApp</a></Button>
+  <div role="group" aria-label="Resend login slip" className="flex flex-wrap items-center gap-2">
+   <span className="mr-1 text-sm font-semibold text-muted">Resend login slip</span>
+   <Button asChild variant="outline"><a href={`https://wa.me/91${phone}?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer">WhatsApp to registered number</a></Button>
    <Button type="button" variant="outline" onClick={copy}>Copy</Button>
    <Button asChild variant="outline"><a href={`mailto:?subject=The%20Career%20Solutions%20Portal%20Login&body=${encodeURIComponent(message)}`}>Email</a></Button>
    <Button type="button" variant="outline" onClick={download}>Download</Button>

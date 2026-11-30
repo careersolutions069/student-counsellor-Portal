@@ -264,6 +264,12 @@ export function StudentRecords({
               <Badge>{s.pipeline_stage}</Badge>
             </summary>
             <div className="space-y-6 border-t border-sand p-5">
+              {!caller && s.registration_number && (
+                <p className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-teal-soft px-3.5 py-2.5 text-sm">
+                  <span>Student asked for their login details again?</span>
+                  <a href={`#login-slip-${s.id}`} className="font-semibold text-primary">Resend login slip ↓</a>
+                </p>
+              )}
               <ActionForm
                 action={saveStudent}
                 submit="Save student"

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AlertCircle } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ActionForm } from "@/components/action-form";
@@ -135,6 +136,14 @@ export default async function Login({
                   hint="Day / month / year — e.g. 14/08/2008"
                 />
               </ActionForm>
+              <details className="mt-4 rounded-xl border border-line bg-white px-4 py-3 text-sm">
+                <summary className="min-h-11 py-2.5 font-semibold text-primary">Forgot registration number or need login help?</summary>
+                <div className="space-y-2 pb-2 text-[#3E4F59]">
+                  <p>Students sign in with two things: the <strong>registration number</strong> on your login slip and your <strong>date of birth</strong>. There is no password.</p>
+                  <p>Your branch sent the login slip by WhatsApp, email or on paper. If you can’t find it, or your date of birth isn’t accepted, contact the <strong>Centre Head at the branch where you registered</strong> and ask them to resend your login slip. They will confirm it’s you first and send it to your registered phone number.</p>
+                  <p>For your privacy, this page can’t look up or show registration numbers or dates of birth.</p>
+                </div>
+              </details>
             </TabsContent>
             <TabsContent value="staff">
               <p className="mb-4 text-sm leading-normal text-muted lg:text-[15px]">
@@ -145,7 +154,7 @@ export default async function Login({
                   <label htmlFor="email" className="block text-sm font-semibold text-ink">Email</label>
                   <Input id="email" name="email" type="email" placeholder="you@careersolution.in" autoComplete="username" required className="h-[52px]" />
                 </div>
-                <PasswordField label="Password" name="password" />
+                <PasswordField label="Password" name="password" aside={<Link href="/forgot-password" className="text-sm font-semibold text-primary">Forgot password?</Link>} />
               </ActionForm>
               <p className="mt-4 text-sm text-muted">Need access? Contact your Centre Head or owner.</p>
             </TabsContent>

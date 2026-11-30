@@ -4,23 +4,34 @@ import { Input } from "@/components/ui/input";
 export function PasswordField({
   label,
   name,
+  autoComplete = "current-password",
+  aside,
+  minLength,
 }: {
   label: string;
   name: string;
+  autoComplete?: "current-password" | "new-password";
+  /** Shown at the end of the label row, e.g. a "Forgot password?" link. */
+  aside?: React.ReactNode;
+  minLength?: number;
 }) {
   const [visible, setVisible] = useState(false);
   const id = useId();
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-semibold text-ink">
-        {label}
-      </label>
+      <div className="flex items-baseline justify-between gap-3">
+        <label htmlFor={id} className="block text-sm font-semibold text-ink">
+          {label}
+        </label>
+        {aside}
+      </div>
       <div className="relative">
         <Input
           id={id}
           name={name}
           type={visible ? "text" : "password"}
-          autoComplete="current-password"
+          autoComplete={autoComplete}
+          minLength={minLength}
           required
           className="h-[52px] pr-20"
         />
