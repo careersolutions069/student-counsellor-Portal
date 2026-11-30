@@ -4,6 +4,7 @@ import {notFound} from 'next/navigation';
 import {requireStaff} from '@/lib/auth';
 import {indiaDayBounds} from '@/lib/validation';
 import {Shell,PageTitle} from '@/components/shell';
+import {managementNav} from '@/lib/management-nav';
 import {Field} from '@/components/fields';
 import {Button} from '@/components/ui/button';
 import { ManagerDailyReports, type CallerDailyReport } from '@/components/manager-daily-reports';
@@ -27,10 +28,9 @@ export default async function Page({searchParams}:{searchParams:Promise<{caller?
       branchQuery,
     ]);
     if (team.error || branches.error) throw new Error('Unable to load daily calling reports.');
-    const back = owner ? '/owner' : '/branch';
     return <Shell name={staff.full_name} role={owner ? 'Owner' : 'Centre Head'}
       branch={owner ? undefined : branches.data?.[0]?.name || 'Branch workspace'}
-      nav={[{href: back, label: 'Workspace', current: false}, {href: '/calling-report', label: 'Daily Reports', current: true}]}>
+      nav={managementNav(owner ? 'owner' : 'centre_head', 'daily')}>
       <PageTitle eyebrow="Calling desk" title="Daily Reports" text="Review manual calls logged by each tele-counsellor. Select a caller to see outcomes, campaigns and daily remarks." />
       <ManagerDailyReports reports={team.data as CallerDailyReport[]} day={day}
         selectedBranch={selectedBranch} branches={owner ? branches.data || [] : undefined} />

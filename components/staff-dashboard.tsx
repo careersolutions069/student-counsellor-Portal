@@ -227,6 +227,7 @@ export async function StaffDashboard({
       nav={caller ? [] : [
         ...tabs.map(([key, label]) => ({ href: href(key), label, current: tab === key })),
         { href: owner && selectedBranch ? `/calling-report?branch=${selectedBranch}` : "/calling-report", label: "Daily Reports", current: false },
+        { href: owner && selectedBranch ? `/analytics?branch=${selectedBranch}` : "/analytics", label: "Analytics", current: false },
       ]}
     >
       <PageTitle
