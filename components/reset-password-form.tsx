@@ -24,7 +24,7 @@ export function ResetPasswordForm() {
   if (state.done)
     return (
       <div role="status" className={`space-y-3 rounded-xl p-4 text-[15px] ${state.signedOut === "everywhere" ? "bg-success-bg text-success" : "border border-[#F2D08C] bg-marigold-50 text-marigold-text"}`}>
-        <p className="font-semibold">Your password is updated</p>
+        <p className="font-semibold">Your password has been updated.</p>
         <p>{resetDoneMessage(state.signedOut ?? "not_confirmed")}</p>
         <Button asChild className="w-full"><Link href="/login?tab=staff">Go to Staff Login</Link></Button>
       </div>

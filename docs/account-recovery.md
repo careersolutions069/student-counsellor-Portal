@@ -10,7 +10,7 @@
    - Confirmed: “You’re signed out on all devices.”
    - Not confirmed: it signs out this browser and says so, without claiming the other devices were signed out.
    - Neither confirmed: it says this browser may still be signed in and to close the window.
-   In every case the page also says that a device already open will ask for the new password within an hour: its current sign-in token stays valid until it expires (JWT expiry, 1 hour).
+   The page then shows “Your password has been updated.” and, in every case, “An already-open session may remain active until it expires.” It makes no promise about how long that is: that depends on the session token lifetime (JWT expiry), which is a separate setting from the email link's expiry.
 6. Expired (over 1 hour), reused or incomplete links show “This link can’t be used” with **Request a new link**.
 
 Recovery never creates a staff profile, reactivates an account, or changes a role or branch. After resetting, the person signs in normally and is routed by role.
@@ -35,8 +35,8 @@ None of these have been changed. Each needs checking in the Supabase dashboard f
 | Custom SMTP | Authentication → Emails → SMTP settings | Required. Supabase’s built-in sender only delivers to the project’s team members and only a few emails an hour, so staff would not receive links without it. Set a sender such as `no-reply@<your domain>` with SPF and DKIM. |
 | Email rate limit | Authentication → Rate Limits | At least 30 emails an hour once custom SMTP is on. The app also limits each address to 3 requests in 15 minutes. |
 | Minimum password length | Authentication → Providers → Email | 8, matching the app. |
-| Email OTP expiry | Authentication → Providers → Email | 3600 seconds (1 hour), as described in the email. |
-| JWT expiry | Authentication → Sessions (or Project Settings → JWT) | 3600 seconds or less. The reset page tells people an already-open device asks for the new password “within an hour”. |
+| Email link expiry (Email OTP expiry) | Authentication → Sign In / Providers → Email | 3600 seconds. The request page, the reset email and the invalid-link page all say the link expires in 1 hour, so change those texts if this setting changes. |
+| JWT expiry (session token lifetime) | Project Settings → JWT Keys (access token expiry) | Separate from the email link expiry. The reset page doesn’t promise a duration; this setting decides how long an already-open session can stay active after a reset. 3600 seconds is Supabase’s default. |
 | `TRUSTED_IP_HEADER` | Vercel environment variables | The header Vercel overwrites with the client IP (for example `x-real-ip`), so the per-network limit applies per network. Without it, all requests share one network bucket (3 per address still applies). |
 | Migration | `supabase db push` | `20261202090000_staff_password_recovery.sql` |
 

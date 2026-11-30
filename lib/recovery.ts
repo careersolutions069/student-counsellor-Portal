@@ -18,18 +18,17 @@ export async function endSessionsAfterReset(auth: SignOutClient): Promise<SignOu
   return "not_confirmed";
 }
 
-/**
- * Plain wording for each outcome. In every case the password is already saved, and Supabase Auth has ended
- * the other devices' sessions as part of the password change (verified locally), so they cannot renew their sign-in.
- * A device that is already open keeps its current sign-in token until it expires (JWT expiry, 1 hour).
- */
+/** Shown in every outcome: a session that is already open keeps its current sign-in until that expires. */
+export const OPEN_SESSION_NOTE = "An already-open session may remain active until it expires.";
+
+/** Plain wording for each outcome. The password is already saved in every case; this reports only what sign-out confirmed. */
 export function resetDoneMessage(outcome: SignOutOutcome) {
   switch (outcome) {
     case "everywhere":
-      return "You’re signed out on all devices. Any device that was already open will ask for the new password within an hour. Sign in with your work email and the new password to open your workspace.";
+      return `You’ve been signed out on all devices. ${OPEN_SESSION_NOTE} Sign in with your work email and the new password to open your workspace.`;
     case "this_browser":
-      return "You’re signed out on this browser. We couldn’t confirm the final sign-out on your other devices, but they will ask for the new password when their sign-in renews, within an hour. Sign in with your work email and the new password. If you think someone else used your account, tell the portal owner.";
+      return `You’ve been signed out on this browser, but we couldn’t confirm that your other devices were signed out. ${OPEN_SESSION_NOTE} Sign in with your work email and the new password. If you think someone else used your account, tell the portal owner.`;
     case "not_confirmed":
-      return "We couldn’t sign you out on this browser, so it may still be signed in. Close this browser window, then sign in with your work email and the new password. Your other devices will ask for the new password when their sign-in renews, within an hour.";
+      return `We couldn’t confirm that you were signed out, so this browser may still be signed in. ${OPEN_SESSION_NOTE} Close this browser window, then sign in with your work email and the new password.`;
   }
 }

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { endSessionsAfterReset, resetDoneMessage } from "../lib/recovery";
+import { endSessionsAfterReset, resetDoneMessage, OPEN_SESSION_NOTE } from "../lib/recovery";
 
 type Scope = "global" | "local";
 /** A stand-in for Supabase Auth whose sign-out result is chosen per scope. */
@@ -45,12 +45,13 @@ test("both sign-outs fail: nothing is claimed", async () => {
 test("wording matches what happened", () => {
   const all = resetDoneMessage("everywhere"), browser = resetDoneMessage("this_browser"), none = resetDoneMessage("not_confirmed");
   assert.match(all, /signed out on all devices/);
-  assert.match(browser, /signed out on this browser/);
-  assert.match(browser, /couldn’t confirm the final sign-out on your other devices/);
-  assert.match(none, /couldn’t sign you out on this browser, so it may still be signed in/);
+  assert.match(browser, /signed out on this browser, but we couldn’t confirm that your other devices were signed out/);
+  assert.match(none, /couldn’t confirm that you were signed out, so this browser may still be signed in/);
   for (const text of [browser, none]) assert.doesNotMatch(text, /signed out on all devices|signed out everywhere/);
   for (const text of [all, browser, none]) {
+    assert.ok(text.includes(OPEN_SESSION_NOTE), "every outcome says an open session may remain active");
     assert.match(text, /new password/);
-    assert.match(text, /within an hour/, "states how long an already-open device can keep working");
+    assert.doesNotMatch(text, /hour|minute|\d/, "no fixed session lifetime is promised");
   }
+  assert.equal(OPEN_SESSION_NOTE, "An already-open session may remain active until it expires.");
 });
