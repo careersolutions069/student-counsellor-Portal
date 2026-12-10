@@ -22,11 +22,11 @@ export function RegistrationSection({student: s, origin}: {student: Student; ori
       <span className="text-[13px] font-semibold text-muted">Step 2 · {s.registration_number ? 'ID generated' : 'once visit details are saved'}</span>
     </div>
     {s.registration_number ? <>
-      <dl className="grid gap-3 rounded-xl bg-[#FBF9F4] p-4 sm:grid-cols-2">
+      <dl className="grid gap-3 rounded-xl bg-[#F8F7FC] p-4 sm:grid-cols-2">
         <div><dt className="text-[13px] text-muted">Registration no.</dt><dd className="font-mono text-base">{s.registration_number}</dd></div>
         <div><dt className="text-[13px] text-muted">Date of birth (password)</dt><dd className="num font-semibold">{s.dob ? new Intl.DateTimeFormat('en-IN', {day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC'}).format(new Date(s.dob)) : '—'}</dd></div>
       </dl>
-      <div className="rounded-xl border border-[#F2D08C] bg-marigold-50 p-3.5 text-sm text-marigold-text">
+      <div className="rounded-xl border border-[#FFC9B8] bg-marigold-50 p-3.5 text-sm text-marigold-text">
         <p className="font-semibold">Resending a login slip</p>
         <p>First confirm you are speaking with the student or their parent using your branch’s usual checks. WhatsApp sends to the registered number above. Never read out or send the date of birth to a number or email you haven’t verified.</p>
         <p className="mt-1">If the student says the date of birth is wrong, check their document and use “Correct date of birth” below before resending.</p>
@@ -40,7 +40,7 @@ export function RegistrationSection({student: s, origin}: {student: Student; ori
         </ActionForm>
       </details>
     </> : <>
-      <p className="text-sm text-[#3E4F59]">Generating a registration ID creates the student’s portal login (registration number + date of birth).</p>
+      <p className="text-sm text-[#44425C]">Generating a registration ID creates the student’s portal login (registration number + date of birth).</p>
       <ActionForm action={completeProfile} submit="Generate Registration ID" disabled={!dob || !visitSaved} note={registrationRequirement(visitSaved, dob)} noteId={noteId}>
         <input type="hidden" name="id" value={s.id}/><input type="hidden" name="full_name" value={s.full_name}/><input type="hidden" name="student_phone" value={s.student_phone}/>
         <Field label="Date of birth" name="dob" type="date" value={dob} onChange={event => setDob(event.target.value)} max={new Date().toISOString().slice(0, 10)} required/>

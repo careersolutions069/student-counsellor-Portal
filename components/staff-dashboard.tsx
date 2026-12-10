@@ -350,7 +350,7 @@ export async function StaffDashboard({
             <form method="get" className="flex flex-wrap items-end gap-3"><input type="hidden" name="tab" value="history"/><input type="hidden" name="branch" value={selectedBranch || ""}/><div className="min-w-0 flex-1"><Field label="Find student" name="q" defaultValue={queryText} placeholder="Name, phone or registration number" maxLength={100}/></div><Button type="submit" variant="outline">Find students</Button></form>
             <p className="text-sm text-muted">{studentCount} matching students.{studentCount > 25 ? " Showing the first 25. Refine your search to find another student." : ""}</p>
             <StudentTransfer students={students.map(s=>({id:s.id,branch_id:s.branch_id,full_name:s.full_name,student_phone:s.student_phone,registration_number:s.registration_number}))} branches={branches}/>
-          </section> : <section className="panel space-y-3"><h2 className="section-title">Student transfers</h2><p className="text-sm text-[#3E4F59]">Only the Owner can transfer students between branches. Contact the Owner to arrange a transfer. Transfers involving your branch appear below.</p></section>}
+          </section> : <section className="panel space-y-3"><h2 className="section-title">Student transfers</h2><p className="text-sm text-[#44425C]">Only the Owner can transfer students between branches. Contact the Owner to arrange a transfer. Transfers involving your branch appear below.</p></section>}
           <History transfers={transfers} branches={branches} staff={members} students={historyStudents}/>
         </>
       )}

@@ -15,7 +15,7 @@ export function NavList({
 }) {
   return (
     <ul className="flex flex-col gap-0.5">
-      <li className="flex min-h-11 items-center px-3 text-[15px] font-semibold text-[#DCE9EC]">
+      <li className="flex min-h-11 items-center px-3 text-[15px] font-semibold text-[#E2DFF4]">
         Dashboard
       </li>
       {items.map((item) => (
@@ -27,7 +27,7 @@ export function NavList({
             className={
               item.current
                 ? "flex min-h-11 items-center gap-2.5 rounded-[10px] bg-ivory px-3 text-[15px] font-bold text-navy"
-                : "flex min-h-11 items-center rounded-[10px] py-2 pl-[26px] pr-3 text-[15px] text-[#DCE9EC] transition-colors hover:bg-navy-2 hover:text-white"
+                : "flex min-h-11 items-center rounded-[10px] py-2 pl-[26px] pr-3 text-[15px] text-[#E2DFF4] transition-colors hover:bg-navy-2 hover:text-white"
             }
           >
             {item.current && (
@@ -68,7 +68,7 @@ export function MobileNav({
         </button>
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-[rgba(16,47,64,.55)]" />
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-[rgba(27,23,64,.55)]" />
         <Dialog.Content
           aria-describedby={undefined}
           className="on-navy fixed inset-y-0 left-0 z-50 flex w-[316px] max-w-[85vw] flex-col gap-4 overflow-y-auto bg-navy px-3.5 pb-5 pt-3 text-white"
@@ -89,7 +89,7 @@ export function MobileNav({
             </Dialog.Close>
           </div>
           <div className="rounded-xl bg-navy-2 px-3 py-2.5">
-            <span className="block text-xs text-[#B9D4D9]">{roleLabel}</span>
+            <span className="block text-xs text-[#C4BEE6]">{roleLabel}</span>
             <strong>{scope || "All India"}</strong>
           </div>
           {items.length > 0 && (

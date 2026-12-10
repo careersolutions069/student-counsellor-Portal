@@ -8,7 +8,7 @@ export function AuthCard({ title, intro, children }: { title: string; intro?: Re
         <BrandMark size={32} />
         <div className="leading-tight">
           <span className="block text-[17px] font-bold tracking-[-0.01em]">The Career Solutions</span>
-          <span className="text-xs text-[#B9D4D9]">Admissions portal</span>
+          <span className="text-xs text-[#C4BEE6]">Admissions portal</span>
         </div>
       </header>
       <main className="mx-auto w-full max-w-[460px] px-5 py-8 lg:py-14">

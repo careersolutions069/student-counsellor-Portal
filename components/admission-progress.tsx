@@ -34,10 +34,10 @@ export function AdmissionProgress({current,documentsVerified=true}:{current:numb
    return <li key={step} aria-current={here?'step':undefined} className="flex items-center gap-3 lg:flex-col lg:items-stretch lg:gap-2">
     <span aria-hidden="true" className={`flex size-6 shrink-0 items-center justify-center rounded-full lg:h-2 lg:w-auto lg:rounded ${done?'bg-primary text-white':here?'bg-marigold':'bg-line'}`}>{done&&<Check size={14} strokeWidth={3} className="lg:hidden"/>}</span>
     <span className={`flex-1 text-sm leading-tight lg:text-[13px] ${here?'font-bold text-navy':done?'':'text-muted'}`}>{step}</span>
-    {(done||here)&&<span className={`text-xs font-semibold ${here?'text-marigold-text':'text-[#0B5650]'}`}>{here?'You are here':'Done'}</span>}
+    {(done||here)&&<span className={`text-xs font-semibold ${here?'text-marigold-text':'text-[#4329B5]'}`}>{here?'You are here':'Done'}</span>}
     {docsOpen&&<a href="#docs" className="text-xs font-semibold text-warning underline-offset-2 hover:underline">Still open</a>}
    </li>;})}</ol>
-  <p className="mt-5 border-t border-sand pt-4 text-sm text-[#3E4F59] lg:mt-[22px]">{last?'All five stages complete.':<>Next: <strong>{ADMISSION_STEPS[current+1]}</strong> — {NEXT_HINT[current]}</>}</p>
+  <p className="mt-5 border-t border-sand pt-4 text-sm text-[#44425C] lg:mt-[22px]">{last?'All five stages complete.':<>Next: <strong>{ADMISSION_STEPS[current+1]}</strong> — {NEXT_HINT[current]}</>}</p>
   <p className="sr-only" aria-live="polite">Updates automatically while this page is open.</p>
  </section>;
 }

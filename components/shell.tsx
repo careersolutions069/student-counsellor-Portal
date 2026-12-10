@@ -35,7 +35,7 @@ export function Shell({
 }) {
   const roleLabel = branch ? `${role} · your branch` : role;
   const account = (
-    <div className="rounded-xl bg-navy-2 p-3 text-[13px] text-[#DCE9EC]">
+    <div className="rounded-xl bg-navy-2 p-3 text-[13px] text-[#E2DFF4]">
       Signed in as
       <strong className="block text-sm text-white">{name}</strong>
       <SignOut />
@@ -49,13 +49,13 @@ export function Shell({
           <div className="leading-tight">
             <span className="block text-base font-bold">The Career Solutions</span>
             {!branch && (
-              <span className="text-xs text-[#B9D4D9]">{role} · All India</span>
+              <span className="text-xs text-[#C4BEE6]">{role} · All India</span>
             )}
           </div>
         </div>
         {branch && (
           <div className="rounded-xl bg-navy-2 px-3 py-2.5">
-            <span className="block text-xs text-[#B9D4D9]">{roleLabel}</span>
+            <span className="block text-xs text-[#C4BEE6]">{roleLabel}</span>
             <strong>{branch}</strong>
           </div>
         )}
@@ -77,7 +77,7 @@ export function Shell({
           <BrandMark size={28} />
           <div className="min-w-0 flex-1 leading-tight">
             <strong className="block">The Career Solutions</strong>
-            <span className="block truncate text-xs text-[#B9D4D9]">
+            <span className="block truncate text-xs text-[#C4BEE6]">
               {name} · {branch || "All India"}
             </span>
           </div>
@@ -105,10 +105,10 @@ export function StudentShell({
           <span className="text-[17px] font-bold tracking-[-0.01em] sm:text-lg">
             The Career Solutions
           </span>
-          <span className="hidden border-l border-[#2B4D5E] pl-3 text-sm text-[#B9D4D9] sm:inline">
+          <span className="hidden border-l border-[#3A3370] pl-3 text-sm text-[#C4BEE6] sm:inline">
             Student portal
           </span>
-          <span className="ml-auto hidden text-sm text-[#DCE9EC] md:inline">
+          <span className="ml-auto hidden text-sm text-[#E2DFF4] md:inline">
             {name}
           </span>
           <form action={logout} className="ml-auto md:ml-0">
@@ -168,8 +168,8 @@ export function Stat({
     <div
       className={cn(
         "rounded-xl border border-line bg-white p-3.5",
-        tone === "teal" && "shadow-[inset_0_3px_0_#0F766E]",
-        tone === "navy" && "shadow-[inset_0_3px_0_#102F40]",
+        tone === "teal" && "shadow-[inset_0_3px_0_#5B3FD6]",
+        tone === "navy" && "shadow-[inset_0_3px_0_#1B1740]",
       )}
     >
       <p className="text-[13px] text-muted">{label}</p>
@@ -189,7 +189,7 @@ export function Stat({
 }
 export function Badge({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-block rounded-full bg-teal-soft px-2.5 py-0.5 text-xs font-semibold text-[#0B5650]">
+    <span className="inline-block rounded-full bg-teal-soft px-2.5 py-0.5 text-xs font-semibold text-[#4329B5]">
       {children}
     </span>
   );

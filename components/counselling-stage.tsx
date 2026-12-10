@@ -33,7 +33,7 @@ function Workspace({studentId}:{studentId:string}) {
  function save(action:Save):Save {return async(previous,form)=>{form.set('student_id',studentId);const result=await action(previous,form);if(result.success)await reload();return result;};}
  function doc(category:Category,phase:number|null=null){return data?.documents.find(d=>d.doc_category===category&&d.phase_number===phase);}
  function fileCard(document:CounsellingDocument) {
-  return <div className="space-y-3 rounded-lg bg-[#FBF9F4] p-4">
+  return <div className="space-y-3 rounded-lg bg-[#F8F7FC] p-4">
    <p className="break-words text-sm">{document.file_name}</p>
    {document.reused_from_doc_id&&<p className="text-xs text-muted">Reused choice PDF · preserved copy</p>}
    <Badge>{document.show_to_student?'Shared with Student':'Hidden from Student'}</Badge>
@@ -86,11 +86,11 @@ function Workspace({studentId}:{studentId:string}) {
     </details>;
    })}</div>
    {(data.state.allotted_phase!==null||data.documents.some(d=>d.doc_category==='allotment_letter'))&&<div className="grid gap-5 xl:grid-cols-2"><section className="space-y-4"><h3 className="section-title">New College Choice</h3>{slot('new_choice_pdf')}{slot('new_allotment_letter')}</section><section className="space-y-4"><h3 className="section-title">Upgrade College</h3>{slot('upgrade_choice_pdf')}{slot('upgraded_allotment_letter')}</section></div>}
-   {data.state.finished&&data.state.allotted_phase===null&&<p role="status" className="text-sm text-[#3E4F59]">All six phases finished without allotment. Preferred states and unlocked documents remain editable.</p>}
+   {data.state.finished&&data.state.allotted_phase===null&&<p role="status" className="text-sm text-[#44425C]">All six phases finished without allotment. Preferred states and unlocked documents remain editable.</p>}
   </>}
  </div>;
 }
 export function CounsellingStage({studentId}:{studentId:string}) {
  const [opened,setOpened]=useState(false);
- return <details className="rounded-xl border border-[#9CC9C1] p-5" onToggle={event=>{if(event.currentTarget.open)setOpened(true);}}><summary className="font-semibold text-navy">Counselling Stage</summary>{opened&&<Workspace studentId={studentId}/>}</details>;
+ return <details className="rounded-xl border border-[#BDB0F2] p-5" onToggle={event=>{if(event.currentTarget.open)setOpened(true);}}><summary className="font-semibold text-navy">Counselling Stage</summary>{opened&&<Workspace studentId={studentId}/>}</details>;
 }

@@ -14,7 +14,7 @@ const buttonVariants = cva(
           "border-[1.5px] border-input-line bg-white text-navy hover:bg-teal-soft",
         onNavy: "on-navy bg-white font-bold text-navy hover:bg-ivory",
         navyOutline:
-          "on-navy border border-[#456879] text-white hover:bg-navy-2",
+          "on-navy border border-[#5A529A] text-white hover:bg-navy-2",
         warningOutline:
           "border-[1.5px] border-warning bg-white text-warning hover:bg-warning-bg",
         ghost: "text-muted hover:bg-teal-soft hover:text-navy",

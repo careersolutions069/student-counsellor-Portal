@@ -166,7 +166,7 @@ export function CallRecord({
                 Visit booked · {dateTime(scheduledVisit.scheduled_at)}
               </p>
             )}
-            <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 rounded-xl bg-[#FBF9F4] p-3.5 text-sm">
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 rounded-xl bg-[#F8F7FC] p-3.5 text-sm">
               {summary.map(([label, value]) => (
                 <div key={label} className="min-w-0">
                   <dt className="text-xs text-muted">{label}</dt>
@@ -183,10 +183,10 @@ export function CallRecord({
               </summary>
               <div className="max-h-72 space-y-2 overflow-y-auto border-t border-line p-3">
                 {calls.map((call) => (
-                  <article key={call.id} className="rounded-lg bg-[#FBF9F4] p-3 text-sm">
+                  <article key={call.id} className="rounded-lg bg-[#F8F7FC] p-3 text-sm">
                     <p className="font-semibold">{call.outcome}</p>
                     <p className="text-xs text-muted">{dateTime(call.created_at)}</p>
-                    {call.remarks && <p className="mt-1 whitespace-pre-line text-[#3E4F59]">{call.remarks}</p>}
+                    {call.remarks && <p className="mt-1 whitespace-pre-line text-[#44425C]">{call.remarks}</p>}
                     {call.next_callback_at && <p className="mt-1 text-primary">Callback · {dateTime(call.next_callback_at)}</p>}
                   </article>
                 ))}
@@ -261,7 +261,7 @@ export function CallRecord({
               maxLength={3000}
               value={remarks}
               onChange={(event) => setRemarks(event.target.value)}
-              className="w-full rounded-[10px] border-[1.5px] border-input-line p-3 text-base focus-visible:border-primary focus-visible:shadow-[0_0_0_3px_#BFE3DC] focus-visible:outline-none"
+              className="w-full rounded-[10px] border-[1.5px] border-input-line p-3 text-base focus-visible:border-primary focus-visible:shadow-[0_0_0_3px_#D6CCFB] focus-visible:outline-none"
             />
           </label>
         </fieldset>
@@ -280,7 +280,7 @@ export function CallRecord({
           {state.parent_phone_shared && <p className="text-sm text-marigold-text">This parent number is already used in this branch. The student was saved.</p>}
         </div>
         {invited && scheduledVisit && (
-          <div className="mx-4 mt-3 space-y-2 rounded-xl border border-[#9CC9C1] bg-teal-soft p-3.5 sm:mx-5">
+          <div className="mx-4 mt-3 space-y-2 rounded-xl border border-[#BDB0F2] bg-teal-soft p-3.5 sm:mx-5">
             <p className="text-sm font-semibold text-navy">Visit · {dateTime(scheduledVisit.scheduled_at)}</p>
             <Button asChild className="w-full sm:w-auto">
               <a href={inviteUrl(lead.student_phone, savedName, scheduledVisit.scheduled_at, branch)} target="_blank" rel="noreferrer">
@@ -294,7 +294,7 @@ export function CallRecord({
             <Link href={backHref} className="font-semibold text-primary">Back to queue</Link> to see the updated list.
           </p>
         )}
-        <div className="sticky bottom-0 z-10 mt-4 rounded-b-[14px] border-t border-line bg-white p-3 shadow-[0_-4px_16px_rgba(16,47,64,.08)] lg:static lg:shadow-none sm:px-5">
+        <div className="sticky bottom-0 z-10 mt-4 rounded-b-[14px] border-t border-line bg-white p-3 shadow-[0_-4px_16px_rgba(27,23,64,.08)] lg:static lg:shadow-none sm:px-5">
           <Button type="submit" name="intent" value="outcome" disabled={pending} aria-busy={pending} className="h-[54px] w-full rounded-[14px] text-base font-bold lg:w-auto lg:px-8">
             {pending ? "Saving…" : "Save call outcome"}
           </Button>

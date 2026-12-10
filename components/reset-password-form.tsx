@@ -23,7 +23,7 @@ export function ResetPasswordForm() {
   if (token === undefined) return <p className="text-muted">Checking your link…</p>;
   if (state.done)
     return (
-      <div role="status" className={`space-y-3 rounded-xl p-4 text-[15px] ${state.signedOut === "everywhere" ? "bg-success-bg text-success" : "border border-[#F2D08C] bg-marigold-50 text-marigold-text"}`}>
+      <div role="status" className={`space-y-3 rounded-xl p-4 text-[15px] ${state.signedOut === "everywhere" ? "bg-success-bg text-success" : "border border-[#FFC9B8] bg-marigold-50 text-marigold-text"}`}>
         <p className="font-semibold">Your password has been updated.</p>
         <p>{resetDoneMessage(state.signedOut ?? "not_confirmed")}</p>
         <Button asChild className="w-full"><Link href="/login?tab=staff">Go to Staff Login</Link></Button>
@@ -31,7 +31,7 @@ export function ResetPasswordForm() {
     );
   if (!token || state.expired)
     return (
-      <div role="alert" className="space-y-3 rounded-xl border border-[#F2D08C] bg-marigold-50 p-4 text-[15px] text-marigold-text">
+      <div role="alert" className="space-y-3 rounded-xl border border-[#FFC9B8] bg-marigold-50 p-4 text-[15px] text-marigold-text">
         <p className="font-semibold">{state.expired ? "This link can’t be used" : "Open the link from your email"}</p>
         <p>{state.error || "This page needs the link from your password reset email. Links work once and expire after 1 hour."}</p>
         <Button asChild variant="outline" className="w-full"><Link href="/forgot-password">Request a new link</Link></Button>

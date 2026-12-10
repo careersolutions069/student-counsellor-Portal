@@ -66,7 +66,7 @@ export function Appointments({
         aria-label="Appointments"
         className={`${explicit ? "hidden lg:block" : ""} overflow-hidden rounded-[14px] border border-line bg-white lg:sticky lg:top-4`}
       >
-        <p className="border-b border-line bg-[#FBF9F4] px-4 py-2.5 text-[13px] text-muted">
+        <p className="border-b border-line bg-[#F8F7FC] px-4 py-2.5 text-[13px] text-muted">
           Scheduled, today’s and upcoming visits · IST
         </p>
         <ul>
@@ -78,7 +78,7 @@ export function Appointments({
                 <Link
                   href={hrefFor(m.id)}
                   aria-current={current ? "true" : undefined}
-                  className={`flex gap-3 px-4 py-3 transition-colors ${current ? "bg-teal-soft shadow-[inset_4px_0_0_#E8A317]" : desktopDefault ? "hover:bg-[#FBF9F4] lg:bg-teal-soft lg:shadow-[inset_4px_0_0_#E8A317]" : "hover:bg-[#FBF9F4]"}`}
+                  className={`flex gap-3 px-4 py-3 transition-colors ${current ? "bg-teal-soft shadow-[inset_4px_0_0_#FF6B4A]" : desktopDefault ? "hover:bg-[#F8F7FC] lg:bg-teal-soft lg:shadow-[inset_4px_0_0_#FF6B4A]" : "hover:bg-[#F8F7FC]"}`}
                 >
                   <span className="num w-[72px] shrink-0 pt-0.5 text-sm">
                     <span className="block font-bold text-navy">{visitTime(m.scheduled_at)}</span>
@@ -156,7 +156,7 @@ function AppointmentDetail({
             <h2 id="appointment-student" className="break-words text-2xl font-bold tracking-[-0.02em] text-navy">
               {s?.full_name || "Student unavailable"}
             </h2>
-            <p className="num mt-1 text-sm text-[#3E4F59]">
+            <p className="num mt-1 text-sm text-[#44425C]">
               {visitDate(m.scheduled_at)}, {visitTime(m.scheduled_at)} IST
               {invitedBy && <> · invited by {invitedBy}</>}
             </p>

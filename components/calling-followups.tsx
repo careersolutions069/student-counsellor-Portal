@@ -57,7 +57,7 @@ export function InterestedFollowups({ items }: { items: Followup[] }) {
               <p className="text-sm text-muted">
                 {[`Marked by ${f.caller}`, dateTime(f.logged_at), [f.file, f.campaign].filter(Boolean).join(" · "), f.callback_at && `Callback ${dateTime(f.callback_at)}`].filter(Boolean).join(" · ")}
               </p>
-              {f.remark && <p className="whitespace-pre-line rounded-lg bg-[#FBF9F4] p-2.5 text-sm">{f.remark}</p>}
+              {f.remark && <p className="whitespace-pre-line rounded-lg bg-[#F8F7FC] p-2.5 text-sm">{f.remark}</p>}
               <div className="flex flex-wrap items-end gap-3">
                 <ActionForm action={bookFollowupVisit} submit="Book visit" className="flex flex-wrap items-end gap-3">
                   <input type="hidden" name="entry_id" value={f.entry_id} />

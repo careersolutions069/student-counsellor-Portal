@@ -93,7 +93,7 @@ export function FileRow({
     <div className="flex items-start justify-between gap-3">
       <div className="min-w-0 flex-1 space-y-0.5">
         {leading ?? <p className="font-semibold text-ink">{label}</p>}
-        <p id={`${id}-file`} className="break-words text-sm text-[#3E4F59]" aria-live="polite">
+        <p id={`${id}-file`} className="break-words text-sm text-[#44425C]" aria-live="polite">
           {chosen ? (
             <>
               <span className="break-all font-semibold text-navy">{chosen.name}</span> · {size(chosen.size)}

@@ -1,26 +1,26 @@
 @import "tailwindcss";
-/* The Career Solutions design tokens (portal redesign handoff). */
+/* The Career Solutions design tokens: "Career Path" palette (violet + deep plum, coral accent). */
 :root {
-  --background: #faf6ee;
-  --foreground: #142d3b;
+  --background: #f7f6fc;
+  --foreground: #1a1833;
   --card: #ffffff;
-  --border: #e4ddd0;
-  --input: #cfc6b6;
-  --primary: #0f766e;
-  --primary-hover: #115e59;
+  --border: #e3e0ef;
+  --input: #cbc6dd;
+  --primary: #5b3fd6;
+  --primary-hover: #4a2fc0;
   --primary-foreground: #ffffff;
-  --ring: #0f766e;
-  --muted-foreground: #56656f;
-  --cs-navy: #102f40;
-  --cs-navy-2: #1b3f52;
-  --cs-ivory: #faf6ee;
-  --cs-staff-bg: #f6f3ec;
-  --cs-sand: #efe9dd;
-  --cs-teal-50: #eaf5f2;
-  --cs-marigold: #e8a317;
-  --cs-marigold-soft: #f6d58a;
-  --cs-marigold-50: #fdf3dc;
-  --cs-marigold-text: #7a4f00;
+  --ring: #5b3fd6;
+  --muted-foreground: #5a5872;
+  --cs-navy: #1b1740;
+  --cs-navy-2: #2a2458;
+  --cs-ivory: #f7f6fc;
+  --cs-staff-bg: #f4f3fa;
+  --cs-sand: #ecebf5;
+  --cs-teal-50: #eeeafd;
+  --cs-marigold: #ff6b4a;
+  --cs-marigold-soft: #ffb59f;
+  --cs-marigold-50: #ffede7;
+  --cs-marigold-text: #a13a1f;
   --cs-warning: #9a3412;
   --cs-warning-bg: #ffede0;
   --destructive: #b42318;
@@ -35,7 +35,7 @@
   --radius: 0.75rem;
 }
 @theme inline {
-  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-sans: var(--font-brand-sans), system-ui, sans-serif;
   --font-mono: var(--font-dm-mono), ui-monospace, monospace;
   --color-navy: var(--cs-navy);
   --color-navy-2: var(--cs-navy-2);
@@ -77,7 +77,7 @@ select {
   cursor: pointer;
 }
 ::selection {
-  background: #bfe3dc;
+  background: #d6ccfb;
 }
 :focus-visible {
   outline: 3px solid var(--ring);
@@ -112,7 +112,7 @@ table {
 }
 th {
   color: var(--muted-foreground);
-  background: #fbf9f4;
+  background: #f8f7fc;
   font-size: 0.8125rem;
   font-weight: 600;
   padding: 10px 14px;

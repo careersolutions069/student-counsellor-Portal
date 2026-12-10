@@ -43,8 +43,8 @@ function NextStep({ student }: { student: Portal }) {
               </div>
               <div>
                 <p className="num text-lg font-bold lg:text-2xl">{visitDate(appointment.scheduled_at)}</p>
-                <p className="num text-base text-[#DCE9EC] lg:text-xl">
-                  {visitTime(appointment.scheduled_at)} <span className="text-sm text-[#B9D4D9]">IST · Face-to-face counselling</span>
+                <p className="num text-base text-[#E2DFF4] lg:text-xl">
+                  {visitTime(appointment.scheduled_at)} <span className="text-sm text-[#C4BEE6]">IST · Face-to-face counselling</span>
                 </p>
               </div>
             </div>
@@ -52,7 +52,7 @@ function NextStep({ student }: { student: Portal }) {
           <div className="flex flex-col gap-3.5 lg:flex-1">
             <div className="flex gap-2.5">
               <MapPin size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-marigold-soft lg:hidden" />
-              <address className="text-[15px] not-italic leading-normal text-[#E6EEF0]">
+              <address className="text-[15px] not-italic leading-normal text-[#ECEAF7]">
                 <strong className="text-white">The Career Solutions, {student.branch.name}</strong>
                 <br />
                 {student.branch.address}
@@ -72,7 +72,7 @@ function NextStep({ student }: { student: Portal }) {
             <span aria-hidden="true" className="flex size-[26px] shrink-0 items-center justify-center rounded-full bg-[#FFF1E0] text-sm font-bold text-[#9A4A00]">!</span>
             <span className="min-w-0 flex-[1_1_12rem]">
               Also needed: <strong>{documentNeed(doc)}</strong>
-              {!uploads && <span className="block text-sm text-[#B9D4D9]">Online uploads are turned off. Ask your counsellor how to share it.</span>}
+              {!uploads && <span className="block text-sm text-[#C4BEE6]">Online uploads are turned off. Ask your counsellor how to share it.</span>}
             </span>
             <span className="ml-[38px] font-bold text-marigold-soft sm:ml-0">{uploads ? "Upload now →" : "See checklist →"}</span>
           </a>
@@ -89,14 +89,14 @@ function NextStep({ student }: { student: Portal }) {
           {uploads ? `${reupload ? "Re-upload" : "Upload"} your ${doc.document_name}` : `Your branch needs your ${doc.document_name}`}
         </h2>
         {!uploads && (
-          <p className="text-[#DCE9EC]">
+          <p className="text-[#E2DFF4]">
             {reupload ? `Your branch has requested a new copy of your ${doc.document_name}.` : `Your branch has asked for your ${doc.document_name}.`}{" "}
             Online uploads are turned off. Ask your counsellor how to share it.
           </p>
         )}
         {doc.remarks && (
           <>
-            <p className="text-[#DCE9EC]">
+            <p className="text-[#E2DFF4]">
               {reupload ? "Note from your branch about the file you sent:" : "Note from your branch:"}
             </p>
             <blockquote className="whitespace-pre-line rounded-xl bg-navy-2 px-4 py-3 text-white">“{doc.remarks}”</blockquote>
@@ -116,7 +116,7 @@ function NextStep({ student }: { student: Portal }) {
       <div>
         <p className="text-[13px] font-semibold uppercase tracking-[0.05em] text-muted">Your next step</p>
         <h2 id="next" className="mt-1 text-xl font-bold text-navy">Nothing to do right now</h2>
-        <p className="mt-1.5 text-[#3E4F59]">
+        <p className="mt-1.5 text-[#44425C]">
           Your counsellor is working on the next stage. When there is a visit or a document for you, it will appear here.
         </p>
       </div>
@@ -139,7 +139,7 @@ function Shortlist({ shortlists }: { shortlists: Portal["shortlists"] }) {
       {shortlists.length === 0 ? (
         <div className="rounded-[18px] border border-dashed border-input-line bg-white p-5 lg:m-6 lg:mt-0">
           <p className="font-semibold text-navy">No colleges added yet</p>
-          <p className="mt-1 text-[#3E4F59]">
+          <p className="mt-1 text-[#44425C]">
             After your counsellor discusses your goals, marks and budget with you, the colleges they recommend will appear here with estimated fees and admission status.
           </p>
         </div>
@@ -216,7 +216,7 @@ export default async function StudentPage() {
                 Welcome, {firstName}
               </h1>
             </div>
-            <CollegeIllustration width={92} height={62} className="h-[62px] w-[92px] shrink-0 lg:hidden" />
+            <CollegeIllustration compact width={92} height={62} className="h-[62px] w-[92px] shrink-0 lg:hidden" />
           </div>
           <dl className="mt-4 grid grid-cols-2 overflow-hidden rounded-[14px] border border-line bg-white lg:mt-0 lg:flex lg:flex-wrap">
             <div className="col-span-2 border-b border-sand px-4 py-3 lg:hidden">
@@ -237,7 +237,7 @@ export default async function StudentPage() {
             </div>
           </dl>
         </div>
-        <CollegeIllustration width={250} height={170} className="hidden h-[170px] w-[250px] shrink-0 lg:block" />
+        <CollegeIllustration compact width={250} height={170} className="hidden h-[170px] w-[250px] shrink-0 lg:block" />
       </section>
 
       <div className="flex flex-col gap-5 lg:flex-row lg:items-stretch lg:gap-6">

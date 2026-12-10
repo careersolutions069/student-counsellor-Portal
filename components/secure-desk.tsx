@@ -43,7 +43,7 @@ function Progress({ desk }: { desk: Desk }) {
           ["Visits booked", today.visits_booked],
           ["Callbacks due", desk.callbacks_due],
         ].map(([label, value]) => (
-          <div key={label} className="rounded-xl bg-[#FBF9F4] px-3 py-2">
+          <div key={label} className="rounded-xl bg-[#F8F7FC] px-3 py-2">
             <dt className="text-xs text-muted">{label}</dt>
             <dd className="num text-lg font-bold text-navy">{value}</dd>
           </div>
@@ -118,7 +118,7 @@ export function SecureDesk({ desk, callerName, connected, testMode }: { desk: De
 
   // Faint repeated caller name behind the desk, so a photo or screenshot carries who took it.
   const label = callerName.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-  const tile = `<svg xmlns="http://www.w3.org/2000/svg" width="280" height="150"><text x="20" y="90" transform="rotate(-15 140 75)" font-family="sans-serif" font-size="18" font-weight="700" fill="#102F40">${label}</text></svg>`;
+  const tile = `<svg xmlns="http://www.w3.org/2000/svg" width="280" height="150"><text x="20" y="90" transform="rotate(-15 140 75)" font-family="sans-serif" font-size="18" font-weight="700" fill="#1B1740">${label}</text></svg>`;
   const watermark = (
     <div
       aria-hidden="true"
@@ -137,12 +137,12 @@ export function SecureDesk({ desk, callerName, connected, testMode }: { desk: De
       <div className="relative z-[1] space-y-4">
         <Progress desk={desk} />
         {!connected && (
-          <p role="status" className="rounded-xl border border-[#F2D08C] bg-marigold-50 p-3 text-sm text-marigold-text">
+          <p role="status" className="rounded-xl border border-[#FFC9B8] bg-marigold-50 p-3 text-sm text-marigold-text">
             Company calling is not connected for this branch yet, so calls can’t be placed. Ask your Centre Head.
           </p>
         )}
         {connected && !desk.work_phone_set && (
-          <p role="status" className="rounded-xl border border-[#F2D08C] bg-marigold-50 p-3 text-sm text-marigold-text">
+          <p role="status" className="rounded-xl border border-[#FFC9B8] bg-marigold-50 p-3 text-sm text-marigold-text">
             Ask your Centre Head to add your work phone. The company line rings it before connecting each student.
           </p>
         )}
@@ -205,7 +205,7 @@ export function SecureDesk({ desk, callerName, connected, testMode }: { desk: De
                   <h2 id="lead-name" className="text-[22px] font-bold leading-tight tracking-[-0.02em] text-navy">{lead.first_name}</h2>
                   <p className="mt-1 text-sm text-muted">{[lead.pipeline_stage, lead.lead_source].filter(Boolean).join(" · ")}</p>
                 </div>
-                <span className="rounded-full bg-teal-soft px-2.5 py-1 text-xs font-bold text-[#0B5650]">{REASON[lead.reason]}</span>
+                <span className="rounded-full bg-teal-soft px-2.5 py-1 text-xs font-bold text-[#4329B5]">{REASON[lead.reason]}</span>
               </div>
 
               <section aria-labelledby="step-call" className="space-y-3">
@@ -234,7 +234,7 @@ export function SecureDesk({ desk, callerName, connected, testMode }: { desk: De
                     <Button type="button" size="sm" variant="neutral" onClick={() => simulate("no_answer")}>No answer</Button>
                   </div>
                 )}
-                <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 rounded-xl bg-[#FBF9F4] p-3.5 text-sm">
+                <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 rounded-xl bg-[#F8F7FC] p-3.5 text-sm">
                   {[
                     ["Course interest", lead.target_course],
                     ["Marks", lead.percentage_or_score],
@@ -262,10 +262,10 @@ export function SecureDesk({ desk, callerName, connected, testMode }: { desk: De
                     </summary>
                     <div className="space-y-2 border-t border-line p-3">
                       {lead.calls.map((c) => (
-                        <article key={c.id} className="rounded-lg bg-[#FBF9F4] p-3 text-sm">
+                        <article key={c.id} className="rounded-lg bg-[#F8F7FC] p-3 text-sm">
                           <p className="font-semibold">{c.outcome}</p>
                           <p className="text-xs text-muted">{dateTime(c.created_at)}</p>
-                          {c.remarks && <p className="mt-1 whitespace-pre-line text-[#3E4F59]">{c.remarks}</p>}
+                          {c.remarks && <p className="mt-1 whitespace-pre-line text-[#44425C]">{c.remarks}</p>}
                         </article>
                       ))}
                     </div>
@@ -320,7 +320,7 @@ export function SecureDesk({ desk, callerName, connected, testMode }: { desk: De
                 <span className="text-sm font-semibold text-ink">
                   Call notes <span className="font-normal text-muted">· not visible to the student</span>
                 </span>
-                <textarea name="remarks" rows={3} maxLength={3000} className="w-full rounded-[10px] border-[1.5px] border-input-line p-3 text-base focus-visible:border-primary focus-visible:shadow-[0_0_0_3px_#BFE3DC] focus-visible:outline-none" />
+                <textarea name="remarks" rows={3} maxLength={3000} className="w-full rounded-[10px] border-[1.5px] border-input-line p-3 text-base focus-visible:border-primary focus-visible:shadow-[0_0_0_3px_#D6CCFB] focus-visible:outline-none" />
               </label>
             </fieldset>
             <div aria-live="polite" className="space-y-2 px-4 empty:hidden sm:px-5">
@@ -335,7 +335,7 @@ export function SecureDesk({ desk, callerName, connected, testMode }: { desk: De
                 </p>
               )}
             </div>
-            <div className="sticky bottom-0 z-10 mt-4 rounded-b-[14px] border-t border-line bg-white p-3 shadow-[0_-4px_16px_rgba(16,47,64,.08)] sm:px-5 lg:static lg:shadow-none">
+            <div className="sticky bottom-0 z-10 mt-4 rounded-b-[14px] border-t border-line bg-white p-3 shadow-[0_-4px_16px_rgba(27,23,64,.08)] sm:px-5 lg:static lg:shadow-none">
               <Button type="submit" disabled={pending || moving || !attempt} aria-busy={pending} className="h-[54px] w-full rounded-[14px] text-base font-bold lg:w-auto lg:px-8">
                 {pending || moving ? "Saving…" : "Save and call next student"}
               </Button>

@@ -21,7 +21,7 @@ export function TabsTrigger({
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        "min-h-11 rounded-[9px] px-3 text-[15px] font-semibold text-[#4A5A64] transition-colors hover:text-navy data-[state=active]:bg-white data-[state=active]:font-bold data-[state=active]:text-navy data-[state=active]:shadow-[0_1px_2px_rgba(16,47,64,.12),0_0_0_1px_#D7CFBF]",
+        "min-h-11 rounded-[9px] px-3 text-[15px] font-semibold text-[#4D4A66] transition-colors hover:text-navy data-[state=active]:bg-white data-[state=active]:font-bold data-[state=active]:text-navy data-[state=active]:shadow-[0_1px_2px_rgba(27,23,64,.12),0_0_0_1px_#D4D0E4]",
         className,
       )}
       {...props}

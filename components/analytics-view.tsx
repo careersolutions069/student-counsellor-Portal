@@ -17,7 +17,7 @@ export function AnalyticsFilters({ range, from, to, branch, branches, invalid }:
         <legend className="mb-2 text-sm font-semibold text-ink">Dates (India time)</legend>
         <div className="flex flex-wrap gap-2">
           {(Object.keys(RANGES) as Range[]).map((key) => (
-            <label key={key} className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-[10px] border-[1.5px] px-3.5 text-sm font-semibold ${range === key ? "border-primary bg-teal-soft text-navy" : "border-line bg-white text-[#3E4F59]"}`}>
+            <label key={key} className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-[10px] border-[1.5px] px-3.5 text-sm font-semibold ${range === key ? "border-primary bg-teal-soft text-navy" : "border-line bg-white text-[#44425C]"}`}>
               <input type="radio" name="range" value={key} defaultChecked={range === key} className="size-4 accent-primary" />
               {RANGES[key]}
             </label>
@@ -45,7 +45,7 @@ function Card({ label, value, detail, delta }: { label: string; value: string; d
     <div className="rounded-xl border border-line bg-white p-4">
       <p className="text-[13px] text-muted">{label}</p>
       <p className="num mt-0.5 text-[28px] font-bold text-navy">{value}</p>
-      <p className="text-sm text-[#3E4F59]">{detail}</p>
+      <p className="text-sm text-[#44425C]">{detail}</p>
       <p className="mt-1 text-xs text-muted">{delta}</p>
     </div>
   );
@@ -76,16 +76,16 @@ export function TrendChart({ trend }: { trend: Analytics["trend"] }) {
         </p>
       </div>
       <svg viewBox={`0 0 ${w} ${h}`} className="h-auto w-full" role="img" aria-label={`Calls logged per day, highest ${max}`}>
-        <line x1={pad} x2={w - pad} y1={h - pad} y2={h - pad} stroke="#E4DDD0" />
-        <text x={pad} y={14} fontSize="11" fill="#56656F">{max}</text>
+        <line x1={pad} x2={w - pad} y1={h - pad} y2={h - pad} stroke="#E3E0EF" />
+        <text x={pad} y={14} fontSize="11" fill="#5A5872">{max}</text>
         {trend.map((d, i) => {
           const x = pad + i * step + (step - bar) / 2;
           return (
             <g key={d.day}>
-              <rect x={x} y={y(d.attempts)} width={bar} height={h - pad - y(d.attempts)} rx="2" fill="#0F766E" />
-              {d.enquiries > 0 && <circle cx={x + bar / 2} cy={y(d.enquiries)} r="3.5" fill="#E8A317" />}
+              <rect x={x} y={y(d.attempts)} width={bar} height={h - pad - y(d.attempts)} rx="2" fill="#5B3FD6" />
+              {d.enquiries > 0 && <circle cx={x + bar / 2} cy={y(d.enquiries)} r="3.5" fill="#FF6B4A" />}
               {(trend.length <= 10 || i % Math.ceil(trend.length / 8) === 0) && (
-                <text x={x + bar / 2} y={h - 6} fontSize="10" textAnchor="middle" fill="#56656F">{formatDay(d.day, false)}</text>
+                <text x={x + bar / 2} y={h - 6} fontSize="10" textAnchor="middle" fill="#5A5872">{formatDay(d.day, false)}</text>
               )}
             </g>
           );
@@ -120,7 +120,7 @@ export function BranchTable({ branches, total, single }: { branches: BranchAnaly
         <table className="min-w-[860px]">
           <thead>
             <tr>
-              <th rowSpan={2} className="sticky left-0 bg-[#FBF9F4]">Branch</th>
+              <th rowSpan={2} className="sticky left-0 bg-[#F8F7FC]">Branch</th>
               <th colSpan={5} className="text-center">This period’s enquiries · how far they’ve got</th>
               <th colSpan={4} className="text-center">Activity in the period</th>
             </tr>
@@ -131,7 +131,7 @@ export function BranchTable({ branches, total, single }: { branches: BranchAnaly
           </thead>
           <tbody>
             {rows.map(({ key, name, m }) => (
-              <tr key={key} className={key === "total" ? "bg-[#FBF9F4]" : ""}>
+              <tr key={key} className={key === "total" ? "bg-[#F8F7FC]" : ""}>
                 <td className="sticky left-0 bg-inherit">{name}</td>
                 <td className="num font-semibold">{num(m.enquiries)}</td>
                 <td><Pair n={m.invited} of={m.enquiries} /></td>
@@ -208,7 +208,7 @@ export function ActionsToday({ actions, queueHref, followupsHref }: {
             <li key={k} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line p-3.5">
               <div className="min-w-0 flex-1">
                 <p className="font-semibold text-navy"><span className="num text-lg">{actions[k]}</span> · {QUEUES[k]}</p>
-                <p className="text-sm text-[#3E4F59]">{ACTION_TEXT[k](actions[k])} {ACTION_WHY[k]}</p>
+                <p className="text-sm text-[#44425C]">{ACTION_TEXT[k](actions[k])} {ACTION_WHY[k]}</p>
               </div>
               <div className="flex flex-wrap gap-2">
                 <Button asChild size="sm"><Link href={queueHref(k)}>Open list</Link></Button>
@@ -226,7 +226,7 @@ export function Definitions() {
   return (
     <details className="panel text-sm">
       <summary className="font-semibold text-primary">How these numbers are counted</summary>
-      <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[#3E4F59]">
+      <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[#44425C]">
         <li><strong>Calls logged</strong>: every recorded call outcome in the period. Manual desk entries count on their India date, exactly as in Daily Reports. Undone entries are not counted, and a Manual desk entry is never counted twice.</li>
         <li><strong>Students called</strong>: distinct students with at least one call. <strong>Reached</strong>: distinct students whose recorded outcome means someone spoke (not Busy, No answer, Switched off, Not reachable, Incoming not available, Invalid or Wrong number).</li>
         <li><strong>This period’s enquiries</strong>: students who enquired between the dates, and how many of them have since been invited, attended a visit, registered or confirmed admission. Same as Conversion &amp; Revenue Reports. Transferred students count in their current branch.</li>

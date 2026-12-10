@@ -381,7 +381,7 @@ export function StudentRecords({
                   {calls
                     .filter((c) => c.student_id === s.id)
                     .map((c) => (
-                      <p key={c.id} className="mb-2 text-sm text-[#3E4F59]">
+                      <p key={c.id} className="mb-2 text-sm text-[#44425C]">
                         {c.outcome} · {c.remarks || "No remarks"}
                         {c.next_callback_at &&
                           ` · Callback ${dateTime(c.next_callback_at)}`}

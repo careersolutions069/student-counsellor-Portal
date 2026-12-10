@@ -100,7 +100,7 @@ export async function CounsellorDashboard({
             key={key}
             href={`?tab=${key}`}
             aria-current={queue === key ? "page" : undefined}
-            className={`flex min-h-[52px] flex-col items-center justify-center rounded-[9px] px-1 py-1.5 text-center transition-colors ${queue === key ? "bg-white font-bold text-navy shadow-[0_0_0_1px_#D7CFBF]" : "font-semibold text-[#4A5A64] hover:text-navy"}`}
+            className={`flex min-h-[52px] flex-col items-center justify-center rounded-[9px] px-1 py-1.5 text-center transition-colors ${queue === key ? "bg-white font-bold text-navy shadow-[0_0_0_1px_#D4D0E4]" : "font-semibold text-[#4D4A66] hover:text-navy"}`}
           >
             <span className="num text-lg font-bold">{data.counts[key] || 0}</span>
             <span className="flex items-center gap-1 text-xs leading-tight">{label}<NavigationPending /></span>
@@ -122,10 +122,10 @@ export async function CounsellorDashboard({
               const current = selected?.id === lead.id && explicit;
               const desktopDefault = selected?.id === lead.id && !explicit;
               return (
-                <li key={lead.id} className={`rounded-[16px] bg-white p-3.5 ${current ? "border-[1.5px] border-primary shadow-[0_2px_10px_rgba(16,47,64,.08)]" : desktopDefault ? "border border-line lg:border-[1.5px] lg:border-primary" : "border border-line"}`}>
+                <li key={lead.id} className={`rounded-[16px] bg-white p-3.5 ${current ? "border-[1.5px] border-primary shadow-[0_2px_10px_rgba(27,23,64,.08)]" : desktopDefault ? "border border-line lg:border-[1.5px] lg:border-primary" : "border border-line"}`}>
                   <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
                     <strong className="min-w-0 flex-[1_1_11rem] break-words text-[17px] leading-snug text-navy">{lead.full_name}</strong>
-                    <span className={`num shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${time.due ? "bg-[#FFF1E0] text-[#9A4A00]" : "bg-teal-soft text-[#0B5650]"}`}>{time.text}</span>
+                    <span className={`num shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${time.due ? "bg-[#FFF1E0] text-[#9A4A00]" : "bg-teal-soft text-[#4329B5]"}`}>{time.text}</span>
                   </div>
                   <a href={`tel:+91${lead.student_phone}`} className="num mt-1 inline-flex min-h-11 items-center gap-2 text-base font-semibold text-primary">
                     <Phone size={17} aria-hidden="true" />

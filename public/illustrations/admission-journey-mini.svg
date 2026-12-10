@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 124" width="184" height="124">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F3FF"/><stop offset="1" stop-color="#E3DCFF"/></linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A5CF0"/><stop offset="1" stop-color="#4A2FC0"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#2A1F7A" flood-opacity=".18"/></filter>
+    <clipPath id="frame"><rect width="184" height="124" rx="18"/></clipPath>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFC9B8" stop-opacity=".8"/><stop offset="1" stop-color="#FFC9B8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="184" height="124" fill="url(#bg)"/>
+    <circle cx="160" cy="16" r="70" fill="url(#glow)"/>
+  </g>
+  <path d="M22 104C52 100 58 76 86 72C116 68 118 44 150 30" fill="none" stroke="#5B3FD6" stroke-opacity=".35" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+  <g filter="url(#shadow)">
+    <circle cx="22" cy="104" r="9" fill="#FFFFFF"/>
+    <circle cx="86" cy="72" r="11" fill="#FFFFFF"/>
+    <circle cx="150" cy="30" r="20" fill="url(#badge)"/>
+  </g>
+  <path d="M18 104.3L21 107.3L26.5 101.3" fill="none" stroke="#1F8A4C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="86" cy="72" r="5" fill="#5B3FD6"/>
+  <path d="M137.5 28.5L150 23L162.5 28.5L150 34Z" fill="#FFFFFF"/>
+  <path d="M143 31.5V36C143 38.5 157 38.5 157 36V31.5L150 34.6Z" fill="#FFFFFF" fill-opacity=".85"/>
+  <path d="M162.5 28.5V34" stroke="#FFB59F" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

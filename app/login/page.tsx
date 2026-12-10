@@ -42,7 +42,7 @@ export default async function Login({
         <BrandMark size={32} />
         <div className="leading-tight">
           <span className="block text-[17px] font-bold tracking-[-0.01em]">The Career Solutions</span>
-          <span className="text-xs text-[#B9D4D9]">Admissions portal</span>
+          <span className="text-xs text-[#C4BEE6]">Admissions portal</span>
         </div>
       </header>
 
@@ -55,21 +55,21 @@ export default async function Login({
           <BrandMark size={40} />
           <div className="leading-tight">
             <span className="block text-[22px] font-bold tracking-[-0.015em]">The Career Solutions</span>
-            <span className="text-sm text-[#B9D4D9]">Student counselling &amp; college admissions</span>
+            <span className="text-sm text-[#C4BEE6]">Student counselling &amp; college admissions</span>
           </div>
         </div>
         <p className="max-w-[520px] text-[44px] font-bold leading-[1.08] tracking-[-0.035em]">
           Your admission journey, <span className="text-marigold-soft">one clear step</span> at a time.
         </p>
-        <div className="flex max-w-[560px] justify-center rounded-3xl bg-ivory px-6 pt-7">
+        <div className="max-w-[560px] overflow-hidden rounded-3xl shadow-[0_24px_60px_rgba(0,0,0,.28)]">
           <CollegeIllustration
-            alt="Illustration of a college building with domes and arched windows"
-            width={460}
-            height={312}
-            className="block h-auto w-full max-w-[460px]"
+            alt="Illustration of an admission journey in five steps, from registration to admission confirmed"
+            width={560}
+            height={380}
+            className="block h-auto w-full"
           />
         </div>
-        <ul className="flex max-w-[520px] flex-col gap-2.5 text-base text-[#DCE9EC]">
+        <ul className="flex max-w-[520px] flex-col gap-2.5 text-base text-[#E2DFF4]">
           {[
             "See your next visit and where to go",
             "Check which stage your admission has reached",
@@ -138,7 +138,7 @@ export default async function Login({
               </ActionForm>
               <details className="mt-4 rounded-xl border border-line bg-white px-4 py-3 text-sm">
                 <summary className="min-h-11 py-2.5 font-semibold text-primary">Forgot registration number or need login help?</summary>
-                <div className="space-y-2 pb-2 text-[#3E4F59]">
+                <div className="space-y-2 pb-2 text-[#44425C]">
                   <p>Students sign in with two things: the <strong>registration number</strong> on your login slip and your <strong>date of birth</strong>. There is no password.</p>
                   <p>Your branch sent the login slip by WhatsApp, email or on paper. If you can’t find it, or your date of birth isn’t accepted, contact the <strong>Centre Head at the branch where you registered</strong> and ask them to resend your login slip. They will confirm it’s you first and send it to your registered phone number.</p>
                   <p>For your privacy, this page can’t look up or show registration numbers or dates of birth.</p>
@@ -160,8 +160,8 @@ export default async function Login({
             </TabsContent>
           </Tabs>
         </div>
-        <div aria-hidden="true" className="relative mt-auto h-[150px] overflow-hidden lg:hidden">
-          <CollegeIllustration className="absolute bottom-[-6px] left-1/2 h-[190px] w-[280px] -translate-x-1/2 opacity-95" />
+        <div aria-hidden="true" className="mx-auto mt-auto w-full max-w-[440px] px-5 pb-6 pt-8 lg:hidden">
+          <CollegeIllustration width={560} height={380} className="block h-auto w-full" />
         </div>
       </main>
     </div>

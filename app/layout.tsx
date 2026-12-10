@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, DM_Sans } from "next/font/google";
+import { DM_Mono, Manrope } from "next/font/google";
 import "./globals.css";
-const sans = DM_Sans({
+const sans = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-brand-sans",
   display: "swap",
 });
 const mono = DM_Mono({

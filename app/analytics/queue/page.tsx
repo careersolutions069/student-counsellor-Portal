@@ -37,7 +37,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ k
                 <p className="text-sm text-muted">
                   {[r.registration_number, displayPhone(r.student_phone), owner ? r.branch : null, r.caller ? `Caller: ${r.caller}` : "Unassigned"].filter(Boolean).join(" · ")}
                 </p>
-                <p className="text-sm text-[#3E4F59]">
+                <p className="text-sm text-[#44425C]">
                   {kind.data === "overdue_callbacks" && r.next_call_at && `Callback was due ${dateTime(r.next_call_at)}`}
                   {kind.data === "interested_waiting" && r.interested_at && `Marked interested ${dateTime(r.interested_at)}`}
                   {kind.data === "missed_visits" && r.latest_visit && `Missed visit on ${dateTime(r.latest_visit.scheduled_at)}`}

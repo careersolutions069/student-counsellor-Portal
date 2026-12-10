@@ -64,7 +64,7 @@ export function ActionForm({
           {pending && <LoaderCircle size={16} className="animate-spin motion-reduce:animate-none" aria-hidden="true" />}
           {pending ? "Please wait…" : submit}
         </Button>
-        {note && <p id={noteId} className="min-w-0 flex-1 basis-56 text-sm text-[#3E4F59]">{note}</p>}
+        {note && <p id={noteId} className="min-w-0 flex-1 basis-56 text-sm text-[#44425C]">{note}</p>}
       </div>}
     </form>
   );

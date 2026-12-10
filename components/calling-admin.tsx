@@ -53,7 +53,7 @@ export function CallingAdmin({ activity,manual,manualToday={} }: { activity: Cal
                     ["Visits booked", t.visits_booked],
                     ["Answered under 10 s", t.short_calls],
                   ].map(([label, value]) => (
-                    <div key={label} className="rounded-lg bg-[#FBF9F4] px-3 py-2">
+                    <div key={label} className="rounded-lg bg-[#F8F7FC] px-3 py-2">
                       <dt className="text-xs text-muted">{label}</dt>
                       <dd className="font-bold text-navy">{value}</dd>
                     </div>
