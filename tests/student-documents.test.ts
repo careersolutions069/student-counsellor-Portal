@@ -13,7 +13,7 @@ test('file validation enforces size, extension, MIME and signature', () => {
 });
 test('login message contains the standard slip without disclosing DOB',()=>{
  const text=loginMessage('Aditi & family','CS-PAT-2026-0001','https://portal.example/path');
- for(const value of ['Aditi & family','CS-PAT-2026-0001','https://portal.example/login','Date of Birth']) assert.ok(text.includes(value));
+ for(const value of ['Aditi & family','CS-PAT-2026-0001','https://portal.example/login','Student Login tab','Date of Birth']) assert.ok(text.includes(value));
  assert.ok(!text.includes('/path'));
  assert.ok(text.startsWith('The Career Solutions — Student Portal Login'),'Agency name is exact');
  assert.ok(!/Career Solution(?!s)|The The/.test(text));
