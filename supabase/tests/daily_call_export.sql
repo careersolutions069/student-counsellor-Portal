@@ -52,8 +52,8 @@ end $$;
 reset role;
 -- Every export is audited.
 do $$ begin
-  assert (select count(*) from public.audit_logs where action='export_daily_calls' and actor_id='20000000-0000-4000-8000-000000000002')>=3;
-  assert (select count(*) from public.audit_logs where action='export_daily_calls' and actor_id='20000000-0000-4000-8000-000000000001')=2;
+  assert (select count(*) from public.audit_logs where action='export_daily_calls' and created_at=now() and actor_id='20000000-0000-4000-8000-000000000002')>=3;
+  assert (select count(*) from public.audit_logs where action='export_daily_calls' and created_at=now() and actor_id='20000000-0000-4000-8000-000000000001')=2;
 end $$;
 -- Deactivated managers lose export immediately.
 update public.staff_profiles set is_active=false where id='20000000-0000-4000-8000-000000000002';

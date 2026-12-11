@@ -9,6 +9,8 @@ import {Field} from '@/components/fields';
 import {Button} from '@/components/ui/button';
 import { ManagerDailyReports, type CallerDailyReport } from '@/components/manager-daily-reports';
 import {DailyCallReport} from '@/components/daily-call-report';
+import {CallSheets} from '@/components/call-sheets';
+import type {CallSheet} from '@/lib/call-sheet-export';
 import type {CallReport} from '@/lib/daily-call-report';
 export const dynamic='force-dynamic';
 export default async function Page({searchParams}:{searchParams:Promise<{caller?:string;date?:string;branch?:string}>}) {
@@ -23,17 +25,21 @@ export default async function Page({searchParams}:{searchParams:Promise<{caller?
     if (selectedBranch && !z.uuid().safeParse(selectedBranch).success) notFound();
     let branchQuery = client.from('branches').select('id,name').order('name');
     if (!owner) branchQuery = branchQuery.eq('id', staff.branch_id!);
-    const [team, branches] = await Promise.all([
+    const [team, branches, sheets] = await Promise.all([
       client.rpc('manager_daily_reports', {report_day: day, selected_branch: selectedBranch || null}),
       branchQuery,
+      client.rpc('call_sheets', {selected_branch: selectedBranch || null}),
     ]);
     if (team.error || branches.error) throw new Error('Unable to load daily calling reports.');
+    // The sheet list is extra; the daily report still loads if it fails.
+    if (sheets.error) console.error('call_sheets failed', sheets.error.code);
     return <Shell name={staff.full_name} role={owner ? 'Owner' : 'Centre Head'}
       branch={owner ? undefined : branches.data?.[0]?.name || 'Branch workspace'}
       nav={managementNav(owner ? 'owner' : 'centre_head', 'daily')}>
       <PageTitle eyebrow="Calling desk" title="Daily Reports" text="Review manual calls logged by each tele-counsellor. Select a caller to see outcomes, campaigns and daily remarks." />
       <ManagerDailyReports reports={team.data as CallerDailyReport[]} day={day}
         selectedBranch={selectedBranch} branches={owner ? branches.data || [] : undefined} />
+      <CallSheets sheets={(sheets.data || []) as CallSheet[]} owner={owner} failed={Boolean(sheets.error)} />
     </Shell>;
   }
   if (!z.uuid().safeParse(caller).success) notFound();
