@@ -46,7 +46,8 @@ export default async function Page({searchParams}:{searchParams:Promise<{caller?
   return <Shell branch={staff.branch_id ? branch?.data?.name || 'Branch workspace' : undefined} name={staff.full_name} role={staff.role==='tele_counsellor'?'Tele-counsellor':staff.role==='owner'?'Owner':'Centre Head'}>
     <Link href={back} className="font-semibold text-primary">{staff.role==='tele_counsellor'?'← Back to workspace':'← All daily reports'}</Link>
     <PageTitle eyebrow="Calling desk" title="Daily Calling Report" text="Outcomes recorded by the caller, grouped by India date."/>
-    <form className="mb-4 flex items-end gap-2"><input type="hidden" name="caller" value={caller}/><Field type="date" name="date" label="Report date" defaultValue={day} required/><Button>View report</Button></form>
+    <form className="mb-4 flex flex-wrap items-end gap-2"><input type="hidden" name="caller" value={caller}/><Field type="date" name="date" label="Report date" defaultValue={day} required/><Button>View report</Button>
+      {staff.role!=='tele_counsellor'&&<Button asChild variant="outline"><a href={`/calling-report/export?date=${day}&caller=${caller}`} download>Download Excel</a></Button>}</form>
     <DailyCallReport key={caller+day} report={data as CallReport} editable={staff.role==='tele_counsellor'}
       manager={staff.role==='tele_counsellor' ? undefined : {callerId:caller!,owner:staff.role==='owner'}} />
   </Shell>;

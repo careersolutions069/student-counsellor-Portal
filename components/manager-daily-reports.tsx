@@ -33,7 +33,14 @@ export function ManagerDailyReports({ reports, day, branches, selectedBranch }: 
       <Button>View reports</Button>
     </form>
     <section className="panel space-y-3 max-sm:p-3!" aria-label="Caller performance">
-      <h2 className="section-title">{total} calls logged</h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="section-title">{total} calls logged</h2>
+        {total > 0 && <Button asChild variant="outline" size="sm">
+          <a href={`/calling-report/export?date=${day}${branches && selectedBranch ? `&branch=${selectedBranch}` : ""}`} download>
+            Download Excel (all calls)
+          </a>
+        </Button>}
+      </div>
       {callers.length === 0 && <p>No manual callers or reports for this selection.</p>}
       {callers.map(({report, logged}) => (
         <details key={report.branchId + report.id} className="rounded-xl border border-line p-2 sm:p-3">
