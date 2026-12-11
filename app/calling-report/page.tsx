@@ -47,6 +47,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{caller?
     <Link href={back} className="font-semibold text-primary">{staff.role==='tele_counsellor'?'← Back to workspace':'← All daily reports'}</Link>
     <PageTitle eyebrow="Calling desk" title="Daily Calling Report" text="Outcomes recorded by the caller, grouped by India date."/>
     <form className="mb-4 flex items-end gap-2"><input type="hidden" name="caller" value={caller}/><Field type="date" name="date" label="Report date" defaultValue={day} required/><Button>View report</Button></form>
-    <DailyCallReport key={caller+day} report={data as CallReport} editable={staff.role==='tele_counsellor'}/>
+    <DailyCallReport key={caller+day} report={data as CallReport} editable={staff.role==='tele_counsellor'}
+      manager={staff.role==='tele_counsellor' ? undefined : {callerId:caller!,owner:staff.role==='owner'}} />
   </Shell>;
 }

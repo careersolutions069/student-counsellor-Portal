@@ -32,16 +32,20 @@ export function ManagerDailyReports({ reports, day, branches, selectedBranch }: 
       </Select>}
       <Button>View reports</Button>
     </form>
-    <section className="panel space-y-3" aria-label="Caller performance">
+    <section className="panel space-y-3 max-sm:p-3!" aria-label="Caller performance">
       <h2 className="section-title">{total} calls logged</h2>
       {callers.length === 0 && <p>No manual callers or reports for this selection.</p>}
       {callers.map(({report, logged}) => (
-        <details key={report.branchId + report.id} className="rounded-xl border border-line p-3">
+        <details key={report.branchId + report.id} className="rounded-xl border border-line p-2 sm:p-3">
           <summary className="cursor-pointer py-1 font-semibold">
             {report.name}{branches && ` · ${report.branch}`} · {logged} calls
             <span className="ml-2 text-sm font-normal text-muted">Daily target {report.target}</span>
           </summary>
-          <div className="mt-3"><DailyCallReport report={report} editable={false} /></div>
+          {/* Already inside this card: drop the report's own frame on phones. `!` beats the unlayered .panel rule. */}
+          <div className="mt-3 max-sm:[&>article]:border-0! max-sm:[&>article]:p-0!">
+            <DailyCallReport report={report} editable={false}
+              manager={{ callerId: report.id, branchId: report.branchId, owner: Boolean(branches) }} />
+          </div>
         </details>
       ))}
     </section>

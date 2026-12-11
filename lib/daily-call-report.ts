@@ -27,7 +27,7 @@ export function reportContent(report: CallReport) {
     const batch = [g.file,g.campaign].filter(Boolean).join(' · ');
     batches.set(batch,(batches.get(batch) || 0) + g.count);
   }
-  const rows = (Object.keys(CALL_LABELS) as ManualOutcome[]).map(status => ({label:outcomeLabel(status,report.date),count:counts.get(status) || 0}));
+  const rows = (Object.keys(CALL_LABELS) as ManualOutcome[]).map(status => ({status,label:outcomeLabel(status,report.date),count:counts.get(status) || 0}));
   const files = Array.from(batches, ([name,count])=>({name,count}));
   const text = ['The Career Solutions · Daily Calling Report', `Telecaller: ${report.name}`, `Date: ${date}`,
     ...files.map(f=>`Lead file / campaign: ${f.name} (${f.count})`), `Total calls logged: ${total}`, '',

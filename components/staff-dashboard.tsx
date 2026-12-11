@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { StudentTransfer } from "@/components/student-transfer";
 import { indiaDayBounds } from "@/lib/validation";
 export type DashboardFilters = {
+  source?: string;
   branch?: string;
   q?: string;
   stage?: string;
@@ -310,7 +311,7 @@ export async function StaffDashboard({
           {!caller && <BulkLeadImport branches={branches} members={members} owner={owner} defaultBranch={selectedBranch || undefined} />}
           {studentId && (
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-teal-soft px-4 py-3 text-sm">
-              {students.length ? "Showing one student opened from Analytics." : "This student record isn’t available to you. It may belong to another branch or no longer exist."}
+              {students.length ? (filters.source === "daily" ? "Showing one student opened from Daily Reports." : "Showing one student opened from Analytics.") : "This student record isn’t available to you. It may belong to another branch or no longer exist."}
               <Link href={href("students")} className="font-semibold text-primary">Show all students</Link>
             </p>
           )}
